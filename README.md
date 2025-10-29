@@ -128,13 +128,22 @@ That's all, enjoy your new code coverage!
 <br>
 
 # ⚙️ Config
-Pythagora uses GPT-4 to generate tests so you either need to have OpenAI API Key or Pythagora API Key. You can get your [Pythagora API Key here](https://mailchi.mp/f4f4d7270a7a/api-waitlist) or [OpenAI API Key here](https://platform.openai.com/account/api-keys). Once you have it, add it to Pythagora with:
+Pythagora uses GPT-4 to generate tests so you need to have an API key from one of the supported providers: OpenRouter, OpenAI, or Pythagora. You can get your API keys from:
+- [OpenRouter API Key](https://openrouter.ai/keys) - Access to multiple AI models through one API
+- [OpenAI API Key](https://platform.openai.com/account/api-keys) - Direct access to OpenAI models
+- [Pythagora API Key](https://mailchi.mp/f4f4d7270a7a/api-waitlist) - Pythagora's hosted service
+
+Once you have an API key, add it to Pythagora with:
 ```bash
-npx pythagora --config --pythagora-api-key <API_KEY>
+npx pythagora --config --openrouter-api-key <API_KEY>
 ```
 or
 ```bash
 npx pythagora --config --openai-api-key <API_KEY>
+```
+or
+```bash
+npx pythagora --config --pythagora-api-key <API_KEY>
 ```
 <br>
 
@@ -219,4 +228,3 @@ This is an alpha version of Pythagora. To get an update about the beta release o
 <br><br>
 
 <br><br>
-

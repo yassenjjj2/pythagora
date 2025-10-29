@@ -16,11 +16,7 @@ function check() {
         fs.copyFileSync(`node_modules/pythagora/src/templates/jest-global-setup.js`, `${EXPORTED_TESTS_DIR}/global-setup.js`);
     }
 
-    let authFile = `./${EXPORTED_TESTS_DIR}/auth.js`;
-    if (!fs.existsSync(authFile)) {
-        primeJestLog();
-        process.exit(1);
-    }
+    // Auth file check removed - tests will run without authentication
 }
 
 function run(testId) {

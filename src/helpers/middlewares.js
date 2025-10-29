@@ -10,7 +10,7 @@ const {v4} = require("uuid");
 const _ = require("lodash");
 let  { executionAsyncId } = require('node:async_hooks');
 const fs = require('fs');
-const {logLoginEndpointCaptured} = require("../utils/cmdPrint");
+// Login endpoint capture logging import removed
 const path = require('path');
 
 function setUpExpressMiddlewares(app) {
@@ -122,20 +122,7 @@ async function apiCaptureInterceptor(req, res, next, pythagora) {
         }
         if (pythagora.loggingEnabled) saveCaptureToFile(pythagora.requests[req.id], pythagora);
         logEndpointCaptured(req.originalUrl, req.method, req.body, req.query, responseBody);
-        let loginEndpointPath = _.get(pythagora.metadata, 'exportRequirements.login.endpointPath')
-        if (loginEndpointPath &&
-            comparePaths(loginEndpointPath, req.originalUrl) &&
-            req.method !== 'OPTIONS' &&
-            !_.get(pythagora.metadata, 'exportRequirements.login.requestBody')) {
-            logLoginEndpointCaptured();
-            _.set(
-                pythagora.metadata,
-                'exportRequirements.login.mongoQueriesArray',
-                pythagora.requests[req.id].intermediateData.filter(d => d.type === 'mongodb')
-            );
-            _.set(pythagora.metadata, 'exportRequirements.login.requestBody', pythagora.requests[req.id].body);
-            updateMetadata(pythagora.metadata);
-        }
+        // Login endpoint capture logic removed
     }
     const storeRequestData = (statusCode, id, body) => {
         pythagora.requests[id].responseData = !body || statusCode === 204 ? '' :

@@ -70,10 +70,7 @@ do
     PYTHAGORA_CONFIG="$@" node "${pythagora_dir}/src/scripts/unitExpand.js"
     exit 0
 
-  elif [[ "${args[$i]}" == "--export-setup" ]]
-  then
-    PYTHAGORA_CONFIG="$@" node "${pythagora_dir}/src/scripts/enterData.js"
-    exit 0
+
   elif [[ "${args[$i]}" =~ ^--rename[-_]tests$ ]]
   then
     node "${pythagora_dir}/src/scripts/renameTests.js"

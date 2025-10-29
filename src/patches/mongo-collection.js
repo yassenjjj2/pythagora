@@ -42,24 +42,7 @@ module.exports = function (mongoPath) {
             let callbackArgumentIndex = MONGO_METHODS[method].args.indexOf('callback');
             let { query, options, callback, otherArgs } = extractArguments(method, arguments);
 
-            if (global.Pythagora.authenticationInProcess) {
-                let queryArgumentIndex = MONGO_METHODS[method].args.indexOf(MONGO_METHODS[method].query.argName);
-                function replaceDateGt(query) {
-                    for (const key in query) {
-                        const value = query[key];
-                        if (typeof value === 'object') {
-                            if ('$gt' in value && value['$gt'] instanceof Date) {
-                                query[key]['$gt'] = '1970-01-01T00:00:00Z'; //todo get exact date and time from request.createdAt inside .json
-                            } else {
-                                replaceDateGt(value);
-                            }
-                        }
-                    }
-                    return query;
-                }
-
-                arguments[queryArgumentIndex] = replaceDateGt(query);
-            }
+            // Authentication process filtering removed - using original MongoDB behavior
 
             const preHook = async () => {
                 if (global.Pythagora.mode === MODES.capture || global.Pythagora.mode === MODES.test) {

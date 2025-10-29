@@ -158,66 +158,36 @@ function testExportStartedLog() {
     if (!args.no_stream) console.log(`${green}${bold}--------------------------LLM OUTPUT--------------------------${reset}`);
 }
 
-function jestAuthFileGenerationLog() {
-    console.log(`${green}${bold}Creating auth file for Jest tests...${reset}`);
-    if (!args.no_stream) console.log(`${green}${bold}--------------------------LLM OUTPUT--------------------------${reset}`);
-}
+// Authentication file generation logging removed
 
 function testEligibleForExportLog(endpoint, testId, eligible) {
     console.log(`${bold + (eligible ? (green + '✅') : (red + '❌'))} ${endpoint} - ${testId}${reset}`);
 }
 
-function loginRouteEnteredLog(endpointPath) {
-    console.log(`You entered: ${green}${bold}${endpointPath}${reset}`);
-}
+// Login route logging removed
 
-function pleaseCaptureLoginTestLog(loginEndpointPath) {
-    console.log(`${red}${bold}To export test to Jest, Pythagora needs a captured test with a successful login to your app!${reset}`);
-    console.log(`Login path is: ${green}${bold}${loginEndpointPath}${reset}`);
-    console.log('Please run the Pythagora capture command, log into your app and try the export again.');
-    console.log('To start Pythagora capture, run:');
-    console.log(`${blue}${bold}npx pythagora --init-command \"my start command\" --mode capture${reset}`);
-}
+// Login test capture logging removed
 
-function logLoginEndpointCaptured() {
-    console.log(`${green}${bold}------------------------------------------------------------${reset}`);
-    console.log(`${green}${bold}------------------------------------------------------------${reset}`);
-    console.log(`${green}${bold}Login endpoint captured - you can now start exporting tests!${reset}`);
-    console.log(`${green}${bold}------------------------------------------------------------${reset}`);
-    console.log(`${green}${bold}------------------------------------------------------------${reset}`);
-}
+// Login endpoint capture logging removed
 
-function primeJestLog() {
-    console.error(`Please finish the authentication priming to export tests to Jest. Run ${bold}${green}npx pythagora --init-command "${args.init_command.join(' ')}" --export${reset}`);
-}
+// Jest authentication priming logging removed
 
-function enterLoginRouteLog() {
-    console.log(`Login endpoint path not found in metadata file. Please run:
-${bold}${blue}--------------------------------------------------------
-npx pythagora --export-setup
---------------------------------------------------------${reset}`);
-}
+// Login route setup logging removed
 
 
 module.exports = {
-    enterLoginRouteLog,
-    jestAuthFileGenerationLog,
     logAndExit,
     logAppError,
     logCaptureFinished,
     logChange,
     logEndpointCaptured,
     logEndpointNotCaptured,
-    loginRouteEnteredLog,
-    logLoginEndpointCaptured,
     logTestFailed,
     logTestPassed,
     logTestsFinished,
     logTestsStarting,
     logTestStarting,
     logWithStoreId,
-    pleaseCaptureLoginTestLog,
-    primeJestLog,
     pythagoraFinishingUp,
     testEligibleForExportLog,
     testExported,

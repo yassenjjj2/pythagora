@@ -12,8 +12,6 @@ const { updateMetadata } = require("../utils/common");
 const { convertOldTestForGPT } = require("../utils/legacy");
 const {
     testExported,
-    pleaseCaptureLoginTestLog,
-    enterLoginRouteLog,
     testExportStartedLog
 } = require("../utils/cmdPrint");
 const {getApiConfig} = require("./api");
@@ -30,43 +28,10 @@ async function createDefaultFiles(generatedTests) {
         fs.copyFileSync(path.join(__dirname, '../templates/jest-global-setup.js'), `./${EXPORTED_TESTS_DIR}/global-setup.js`);
     }
 
-    if (!fs.existsSync(`./${EXPORTED_TESTS_DIR}/auth.js`)) {
-        await configureAuthFile(generatedTests);
-    }
+    // Auth file generation removed - tests will run without authentication
 }
 
-async function configureAuthFile(generatedTests) {
-    const { apiUrl, apiKey, apiKeyType } = getApiConfig();
-    const Api = new API(apiUrl, apiKey, apiKeyType);
-
-    // TODO make require path better
-    let pythagoraMetadata = require(`../${SRC_TO_ROOT}.pythagora/${METADATA_FILENAME}`);
-    let loginPath = _.get(pythagoraMetadata, 'exportRequirements.login.endpointPath');
-    let loginRequestBody = _.get(pythagoraMetadata, 'exportRequirements.login.requestBody');
-    let loginMongoQueries = _.get(pythagoraMetadata, 'exportRequirements.login.mongoQueriesArray');
-
-    if (!loginPath) {
-        enterLoginRouteLog();
-        process.exit(1);
-    }
-
-    if (!loginRequestBody || !loginMongoQueries) {
-        let loginTest = generatedTests.find(t => t.endpoint === loginPath && t.method !== 'OPTIONS');
-        if (loginTest) {
-            _.set(pythagoraMetadata, 'exportRequirements.login.mongoQueriesArray', loginTest.intermediateData.filter(d => d.type === 'mongodb'));
-            _.set(pythagoraMetadata, 'exportRequirements.login.requestBody', loginTest.body);
-            updateMetadata(pythagoraMetadata);
-        } else {
-            pleaseCaptureLoginTestLog(loginPath);
-            process.exit(1);
-        }
-    }
-
-    let loginData = pythagoraMetadata.exportRequirements.login;
-    let code = await Api.getJestAuthFunction(loginData.mongoQueriesArray, loginData.requestBody, loginData.endpointPath);
-
-    fs.writeFileSync(path.resolve(args.pythagora_root, EXPORTED_TESTS_DIR, 'auth.js'), code);
-}
+// Authentication configuration removed - tests will run without auth setup
 
 function configurePrepareDbFile() {
     // TODO
@@ -127,7 +92,6 @@ function saveExportJson(exportsMetadata, test, testName) {
 
 module.exports = {
     createDefaultFiles,
-    configureAuthFile,
     cleanupDataFolder,
     exportTest,
     testExists,

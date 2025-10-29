@@ -10,17 +10,7 @@ pythagoraExpress = function () {
         return originalListen.apply(this, arguments);
     }
     app.use = function() {
-        if (!global.Pythagora || !global.Pythagora.authenticationMiddleware) return originalUse.apply(this, arguments);
-
-        let originalMiddleware = arguments[0];
-        arguments[0] = async function() {
-            global.Pythagora.authenticationInProcess = true;
-            let res = await originalMiddleware.apply(this, arguments);
-            global.Pythagora.authenticationInProcess = false;
-            return res;
-        };
-
-        global.Pythagora.authenticationMiddleware = false;
+        // Authentication middleware detection removed - using original Express behavior
         return originalUse.apply(this, arguments);
     }
     setUpExpressMiddlewares(app);
